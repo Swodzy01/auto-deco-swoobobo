@@ -33,5 +33,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Auto-Deco-Build
-          path: build/*.geode
+          path: Decorator-main/build/*.geode
           if-no-files-found: error
