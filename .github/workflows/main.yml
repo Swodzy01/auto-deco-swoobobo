@@ -1,0 +1,33 @@
+
+name: Build Auto Deco
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake ninja-build git
+
+      - name: Install Geode CLI
+        run: |
+          curl -fsSL https://geode-sdk.org/cli/install.sh | bash
+          echo "$HOME/.geode/bin" >> "$GITHUB_PATH"
+
+      - name: Build mod
+        run: geode build
+
+      - name: Upload mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: Auto-Deco-Build
+          path: build/*.geode
+          if-no-files-found: error
