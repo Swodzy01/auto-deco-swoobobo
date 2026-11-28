@@ -19,8 +19,10 @@ jobs:
 
       - name: Install Geode CLI
         run: |
-          curl -fsSL https://geode-sdk.org/cli/install.sh | bash
+          curl -fsSL https://raw.githubusercontent.com/geode-sdk/cli/main/install.sh | bash
           echo "$HOME/.geode/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.geode/bin:$PATH"
+          geode --version
 
       - name: Build mod
         run: |
